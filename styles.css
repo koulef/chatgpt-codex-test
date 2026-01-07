@@ -8,9 +8,12 @@
   --color-surface: #ffffff;
   --color-text: #2b2b2b;
   --color-muted: #6b6b6b;
-  --color-accent: #d97c4d;
+  --color-accent: #6e0f2d; /* canva マルーン */
   --color-border: #e3d9cf;
-  --font-sans: "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  --color-inverse-text: #f2f4ea;
+  --color-dark-bg: #6e0f2d;
+  --font-display: "Vollkorn", serif;
+  --font-sans: "M PLUS Rounded 1c", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
   --spacing-xs: 0.5rem;
   --spacing-sm: 0.75rem;
   --spacing-md: 1.5rem;
@@ -23,6 +26,10 @@
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -72,10 +79,15 @@ img {
 .site-header {
   position: sticky;
   top: 0;
-  background: rgba(247, 243, 238, 0.9);
+  background: transparent;
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid transparent;
   z-index: 10;
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+.site-header.scrolled {
+  background: rgba(247, 243, 238, 0.95);
+  border-bottom-color: var(--color-border);
 }
 
 .header-inner {
@@ -151,18 +163,25 @@ img {
 
 .hero-image {
   min-height: 320px;
-  background: linear-gradient(135deg, #f4d7c5, #f7f3ee);
+  background-size: cover;
+  background-position: center;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
 }
 
 .section {
   padding: var(--spacing-xl) 0;
+  scroll-margin-top: 88px; /* sticky header offset */
 }
 
-.section.alt {
-  background: #fefdfb;
+.section--dark {
+  background: var(--color-dark-bg);
+  color: var(--color-inverse-text);
 }
+.section--dark .section-header p { color: rgba(242,244,234,0.92); }
+.section--dark .card { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.08); box-shadow: none; }
+.section--dark .btn-outline { border-color: rgba(255,255,255,0.9); color: rgba(255,255,255,0.95); background: transparent; }
+.section--dark .btn-ghost { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.95); border-color: rgba(255,255,255,0.08); }
 
 .section-header {
   margin-bottom: var(--spacing-lg);
@@ -183,6 +202,15 @@ img {
   box-shadow: var(--shadow-sm);
   padding: var(--spacing-md);
   border: 1px solid var(--color-border);
+  /* animation base state */
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms cubic-bezier(.2,.9,.2,1), transform 600ms cubic-bezier(.2,.9,.2,1);
+}
+
+.card.in-view {
+  opacity: 1;
+  transform: none;
 }
 
 .btn {
@@ -204,6 +232,7 @@ img {
 .btn-primary {
   background: var(--color-accent);
   color: #fff;
+  box-shadow: 0 6px 18px rgba(110,15,45,0.12);
 }
 
 .btn-outline {
@@ -217,6 +246,28 @@ img {
   background: #fff;
   color: var(--color-text);
 }
+
+/* Display heading and tweaks */
+.display-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  margin: 0 0 1rem 0;
+}
+
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 0.5rem 0;
+}
+
+/* adjust paragraph color in dark sections */
+.section--dark .section-header p,
+.section--dark p { color: rgba(242,244,234,0.94); }
 
 .news-grid {
   display: grid;
